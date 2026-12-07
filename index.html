@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Y's Vault — Merch para quem joga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Drop especial: portes grátis em compras acima de 75€ <span>✦</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Y's Vault, início"><span class="brand-mark">Y<span>’</span></span><span class="brand-name">Y'S <b>VAULT</b></span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#loja">Loja</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+    <button class="cart-trigger" id="cart-open" aria-label="Abrir carrinho">
+      <span class="cart-icon">▱</span><span class="cart-label">Carrinho</span><span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> EQUIPAMENTO PARA A PRÓXIMA RUN</p>
+        <h1>O teu próximo<br>nível <em>começa aqui.</em></h1>
+        <p class="hero-description">Merch para quem vive o jogo, mesmo depois de desligar o PC. Edições limitadas. Energia infinita.</p>
+        <a class="button button-primary" href="#loja">Explorar coleção <span>↘</span></a>
+        <div class="hero-proof"><div class="avatar-stack"><i>G</i><i>R</i><i>M</i></div><span>Junta-te a <strong>2.4k+</strong> jogadores</span></div>
+      </div>
+      <div class="hero-art" aria-label="Hoodie gamer em destaque">
+        <div class="art-glow"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-product"><span class="hero-product-tag">DROP 01<br><b>LIMITADO</b></span><div class="hoodie">Y<span>’</span></div><span class="hero-product-caption">AFK? NEVER.</span></div>
+        <div class="floating-note"><span>✦</span><div><b>GG Hoodie</b><small>O uniforme oficial</small></div><strong>59€</strong></div>
+        <span class="spark spark-a">✳</span><span class="spark spark-b">✦</span>
+      </div>
+      <div class="hero-bottom"><span>01 — 06</span><span>SCROLL PARA DESCOBRIR</span><span>✳</span></div>
+    </section>
+
+    <section class="shop-section" id="loja">
+      <div class="section-heading">
+        <div><p class="eyebrow">O INVENTÁRIO</p><h2>Loot de outro <em>nível.</em></h2></div>
+        <p>Peças para usar no lobby,<br>na rua e em todo o lado.</p>
+      </div>
+      <div class="shop-controls">
+        <div class="filters" role="group" aria-label="Filtrar produtos">
+          <button class="filter-chip active" data-category="todos">Tudo <span>06</span></button>
+          <button class="filter-chip" data-category="roupa">Vestuário</button>
+          <button class="filter-chip" data-category="acessorios">Acessórios</button>
+          <button class="filter-chip" data-category="setup">Setup</button>
+        </div>
+        <div class="shop-tools">
+          <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Procurar loot..." aria-label="Procurar produtos"></label>
+          <select id="sort" aria-label="Ordenar produtos"><option value="featured">Em destaque</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select>
+        </div>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>Nenhum loot encontrado. Tenta outra pesquisa.</p>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <div class="manifesto-symbol">Y<span>’</span></div>
+      <div><p class="eyebrow">NÃO É SÓ MERCH. É IDENTIDADE.</p><h2>O jogo acaba.<br><em>A atitude fica.</em></h2></div>
+      <p class="manifesto-copy">Feito para quem transforma cada partida numa história. Desenhado com intenção. Usado sem pedir licença.</p>
+      <span class="manifesto-index">YV / 001</span>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div><p class="eyebrow">SINAL VERDE PARA O DROP</p><h2>Entra no <em>loop.</em></h2><p>Novidades e drops secretos. Sem spam, prometemos.</p></div>
+      <form class="newsletter-form" id="newsletter-form"><label class="sr-only" for="email">O teu email</label><input id="email" type="email" placeholder="O teu email" required><button type="submit" class="button button-primary">Quero entrar <span>↗</span></button></form>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">Y<span>’</span></span><span class="brand-name">Y'S <b>VAULT</b></span></a><span>© 2025 Y's Vault. Joga à tua maneira.</span><div><a href="#manifesto">Instagram</a><a href="#loja">Suporte</a></div></footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="drawer-heading"><div><p class="eyebrow">O TEU INVENTÁRIO</p><h2>Carrinho <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" aria-label="Fechar carrinho">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-bottom">
+      <form id="coupon-form" class="coupon-form"><label for="coupon">Código de desconto</label><div><input id="coupon" placeholder="Ex.: VAULT10"><button type="submit">Aplicar</button></div><p id="coupon-message" aria-live="polite"></p></form>
+      <div class="subtotal-row"><span>Subtotal</span><strong id="subtotal">0,00 €</strong></div>
+      <div class="shipping-note">Portes calculados no checkout.</div>
+      <button class="button button-primary checkout-button" id="checkout">Avançar para checkout <span>→</span></button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
